@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Centre d'Estudis Grata · Proves d'accés i Reforç escolar a Barberà</title>
+    <meta name="description" content="Centre d'Estudis Grata. Preparació proves d'accés a grau superior i mitjà, graduat escolar per adults i reforç educatiu a Barberà del Vallès." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        /* ===== RESET & VARIABLES ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #f7a678;
+            --primary-light: #f7a678;
+            --accent: #67bed9;
+            --accent-light: #67bed9;
+            --accent-glow: rgba(224, 124, 60, 0.25);
+            --white: #ffffff;
+            --light-bg: #f6f8fb;
+            --gray: #5a6e7e;
+            --gray-light: #e8ecf2;
+            --shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.15);
+            --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.06);
+            --radius: 20px;
+            --radius-sm: 12px;
+            --transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #1a2a3a;
+            background: var(--white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== TIPOGRAFIA ===== */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 2.6rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: rgba(26, 46, 74, 0.07);
+            color: var(--primary);
+            padding: 5px 18px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 56px;
+        }
+
+        .section-title h2 {
+            color: var(--primary);
+        }
+
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-top: 8px;
+        }
+
+        /* ===== BOTONS ===== */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--accent);
+            color: white;
+            padding: 16px 38px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 24px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-light);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--primary);
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            padding: 14px 30px;
+            border-radius: 60px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-whatsapp:hover {
+            background: #1da851;
+            transform: scale(1.04);
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 44px;
+            width: auto;
+        }
+
+        .logo span {
+            font-weight: 900;
+            font-size: 1.4rem;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span i {
+            color: var(--accent);
+            font-style: normal;
+        }
+
+        /* ===== NAVBAR AMB SUBRATLLAT ===== */
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            position: relative;
+            font-weight: 500;
+            color: var(--gray);
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            padding: 4px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0;
+            height: 2.5px;
+            background: var(--accent);
+            border-radius: 4px;
+            transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links .btn-primary {
+            padding: 10px 24px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .nav-links .btn-primary::after {
+            display: none;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.6rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--primary);
+            padding: 4px 8px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding: 48px 0 72px;
+            background: linear-gradient(160deg, #eef2f7 0%, #ffffff 60%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(224, 124, 60, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.6rem;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+            color: var(--primary);
+        }
+
+        .hero-content h1 .highlight {
+            color: var(--accent);
+            position: relative;
+        }
+
+        .hero-content h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--accent-glow);
+            border-radius: 4px;
+            z-index: -1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(224, 124, 60, 0.12);
+            color: var(--accent);
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 0.3px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin: 20px 0 32px;
+            max-width: 520px;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .hero-image {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            background: #d5dce6;
+            aspect-ratio: 4/3;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .hero-image:hover img {
+            transform: scale(1.03);
+        }
+
+        /* ===== SECCIONS ===== */
+        section {
+            padding: 80px 0;
+        }
+
+        /* ===== NOSALTRES ===== */
+        #nosaltres {
+            background: var(--light-bg);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1.2rem;
+            color: #2d3f54;
+            font-size: 1.05rem;
+        }
+
+        .about-text strong {
+            color: var(--primary);
+        }
+
+        .about-text .signature {
+            margin-top: 20px;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .about-image img {
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+        }
+
+        .about-values {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .about-values .value-item {
+            background: white;
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid var(--accent);
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .value-item i {
+            color: var(--accent);
+            font-size: 1.1rem;
+            width: 22px;
+        }
+
+        /* ===== CURSOS ===== */
+        #cursos {
+            background: white;
+        }
+
+        .cursos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .curso-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .curso-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow);
+        }
+
+        .curso-card .card-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: #eef2f7;
+        }
+
+        .curso-card .card-body {
+            padding: 28px;
+        }
+
+        .curso-card .card-body h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .curso-card .card-body .subtitle {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .curso-card .card-body p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+        }
+
+        .curso-card .card-body .btn-secondary {
+            padding: 8px 24px;
+            font-size: 0.85rem;
+            border-width: 1.5px;
+        }
+
+        /* ===== PER QUÈ NOSALTRES ===== */
+        #perque {
+            background: var(--accent);
+            color: white;
+        }
+
+        #perque .section-title h2 {
+            color: white;
+        }
+
+        #perque .section-title p {
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 20px 16px;
+        }
+
+        .benefit-item .icon-wrapper {
+            width: 72px;
+            height: 72px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 2rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .benefit-item:hover .icon-wrapper {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.05);
+        }
+
+        .benefit-item h4 {
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+        }
+
+        .benefit-item p {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            max-width: 240px;
+            margin: 0 auto;
+        }
+
+        /* ===== GALERIA - CARRUSEL INFINIT ===== */
+        #galeria {
+            background: var(--light-bg);
+            overflow: hidden;
+            padding: 80px 0 60px;
+        }
+
+        .carousel-wrapper {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 20px;
+            animation: scrollCarousel 30s linear infinite;
+            width: max-content;
+        }
+
+        .carousel-track:hover {
+            animation-play-state: paused;
+        }
+
+        .carousel-track img {
+            width: 280px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-sm);
+            flex-shrink: 0;
+            transition: var(--transition);
+            background: #d5dce6;
+        }
+
+        .carousel-track img:hover {
+            transform: scale(1.04);
+            box-shadow: var(--shadow);
+        }
+
+        @keyframes scrollCarousel {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ===== OPINIONS ===== */
+        #opinions {
+            background: white;
+        }
+
+        .opinions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .opinion-card {
+            background: var(--light-bg);
+            padding: 28px 30px;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: var(--transition);
+        }
+
+        .opinion-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .opinion-card .quote-icon {
+            color: var(--accent);
+            font-size: 1.8rem;
+            opacity: 0.3;
+            margin-bottom: 10px;
+        }
+
+        .opinion-card p {
+            font-style: italic;
+            color: #2d3f54;
+            font-size: 1rem;
+        }
+
+        .opinion-card .autor {
+            font-weight: 600;
+            margin-top: 16px;
+            color: var(--primary);
+        }
+
+        /* ===== CONTACTE ===== */
+        #contacte {
+            background: var(--light-bg);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .contact-info .info-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: white;
+            padding: 18px 24px;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .contact-info .info-item:hover {
+            transform: translateX(6px);
+            box-shadow: var(--shadow);
+        }
+
+        .contact-info .info-item i {
+            font-size: 1.4rem;
+            color: var(--accent);
+            width: 32px;
+            text-align: center;
+        }
+
+        .contact-info .info-item a {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 40px 44px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1.5px solid var(--gray-light);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 1rem;
+            margin-bottom: 16px;
+            transition: var(--transition);
+            background: var(--light-bg);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-glow);
+            background: white;
+        }
+
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .contact-form .btn-primary {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* ===== MAPA ===== */
+        .map-container {
+            padding: 0 0 60px;
+            background: var(--light-bg);
+        }
+
+        .map-container .container {
+            padding: 0 24px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 320px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 0;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #0d1b2a;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 56px 0 28px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 36px;
+        }
+
+        .footer-brand .logo img {
+            filter: brightness(0) invert(1);
+            height: 40px;
+        }
+
+        .footer-brand p {
+            margin-top: 12px;
+            max-width: 320px;
+            font-size: 0.95rem;
+            opacity: 0.75;
+        }
+
+        .footer-links h4 {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 14px;
+            font-size: 1rem;
+        }
+
+        .footer-links a {
+            display: block;
+            color: rgba(255, 255, 255, 0.55);
+            margin-bottom: 8px;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .footer-social a {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1.3rem;
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            font-size: 0.85rem;
+        }
+
+        .footer-bottom a {
+            color: rgba(255, 255, 255, 0.4);
+            margin-left: 24px;
+            transition: var(--transition);
+        }
+
+        .footer-bottom a:hover {
+            color: white;
+        }
+
+        /* ===== WHATSAPP FLOTANT ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: #25D366;
+            color: white;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            box-shadow: 0 8px 32px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.08);
+            background: #1da851;
+        }
+
+        /* ===== ANIMACIONS SCROLL ===== */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: white;
+                position: absolute;
+                top: 68px;
+                left: 0;
+                width: 100%;
+                padding: 28px 24px;
+                box-shadow: 0 24px 48px rgba(0, 0, 0, 0.1);
+                gap: 18px;
+                border-top: 1px solid rgba(0, 0, 0, 0.04);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 32px;
+            }
+
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-values {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                padding: 28px 20px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+
+            .footer-bottom a {
+                margin: 0 8px;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .carousel-track img {
+                width: 200px;
+                height: 150px;
+            }
+
+            .whatsapp-float {
+                width: 56px;
+                height: 56px;
+                font-size: 1.8rem;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .hero-image {
+                aspect-ratio: 4/3;
+            }
+
+            .hero-image img {
+                height: 240px;
+            }
+
+            .about-image img {
+                height: 280px;
+            }
+
+            .curso-card .card-image {
+                height: 180px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .about-values {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+            }
+
+            section {
+                padding: 56px 0;
+            }
+
+            .carousel-track img {
+                width: 160px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="container header-inner">
+            <div class="logo">
+                <img src="IMG/logo.png" alt="Centre d'Estudis Grata" />
+                <span>Centre d'estudis<span i>.</span></span>
+            </div>
+            <button class="hamburger" id="menuToggle" aria-label="Menú">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="nav-links" id="navLinks">
+                <a href="#inici" class="active">Inici</a>
+                <a href="#nosaltres">Nosaltres</a>
+                <a href="#cursos">Què fem?</a>
+                <a href="#contacte">Contacte</a>
+                <a href="https://wa.me/34673157246?text=Hola%2C%20vull%20m%C3%A9s%20informaci%C3%B3" class="btn-primary">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section id="inici" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content fade-up">
+                <div class="hero-badge">
+                    <i class="fas fa-graduation-cap"></i> Més de 10 anys d'experiència
+                </div>
+                <h1>
+                    El camí cap a<br />
+                    <span class="highlight">l'èxit</span>
+                </h1>
+                <p>
+                    La motivació i la confiança és per a nosaltres clau en la formació de bons estudiants i en la millora de resultats. Els nostres professionals amb experiència els acompanyen de manera personalitzada i els donen les millors eines per aconseguir els seus objectius.
+                </p>
+                <div class="hero-buttons">
+                    <a href="https://wa.me/34673157246?text=Hola%2C%20vull%20m%C3%A9s%20informaci%C3%B3" class="btn-primary">
+                        <i class="fab fa-whatsapp"></i> Contacta per WhatsApp
+                    </a>
+                    <a href="#cursos" class="btn-secondary">Veure cursos</a>
+                </div>
+            </div>
+            <div class="hero-image fade-up">
+                <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=800&h=600&fit=crop&crop=center" alt="Estudiants aprenent al Centre d'Estudis Grata" />
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NOSALTRES ===== -->
+    <section id="nosaltres">
+        <div class="container">
+            <div class="section-title fade-up">
+                <span class="section-tag">Qui som</span>
+                <h2>Nosaltres</h2>
+                <p>Més que un centre, una comunitat educativa</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-text fade-up">
+                    <p>
+                        En el <strong>Centre d'Estudis Grata</strong> trobaràs tots els recursos que necessita qualsevol estudiant per a fer front les dificultats educatives que sovint s'esdevenen durant l'etapa escolar.
+                    </p>
+                    <p>
+                        Aprendre a ser responsable i organitzat amb l'agenda diària no només pot ser útil ara, sinó també en un futur. Nosaltres no ens dediquem exclusivament a explicar els continguts i resoldre dubtes i deures, sinó que ens preocupem particularment de la <strong>formació de l'alumne com a persona</strong>, per a que sigui capaç d'afrontar els reptes cada vegada més exigents i competitius del nostre món.
+                    </p>
+                    <p>
+                        En definitiva, volem que es converteixi en un ésser <strong>independent, segur i resolutiu</strong>. I això no només ho apliquem als menors, sinó també a aquells adults que no han tingut la possibilitat d'estudiar en el seu moment i que desitgen convertir-se en allò que sempre han volgut ser.
+                    </p>
+                    <div class="about-values">
+                        <div class="value-item"><i class="fas fa-user-graduate"></i> Experiència +10 anys</div>
+                        <div class="value-item"><i class="fas fa-heart"></i> Atenció personalitzada</div>
+                        <div class="value-item"><i class="fas fa-users"></i> Grups reduïts</div>
+                        <div class="value-item"><i class="fas fa-star"></i> Excel·lència acadèmica</div>
+                    </div>
+                    <p class="signature">— L'equip de Grata</p>
+                </div>
+                <div class="about-image fade-up">
+                    <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&h=600&fit=crop&crop=center" alt="Professors i alumnes al Centre d'Estudis Grata" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CURSOS / SERVEIS ===== -->
+    <section id="cursos">
+        <div class="container">
+            <div class="section-title fade-up">
+                <span class="section-tag">Oferta educativa</span>
+                <h2>Què fem?</h2>
+                <p>Preparació integral per a totes les etapes educatives</p>
+            </div>
+            <div class="cursos-grid">
+                <!-- Reforç escolar -->
+                <div class="curso-card fade-up">
+                    <img class="card-image" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&h=400&fit=crop&crop=center" alt="Reforç escolar primària i ESO" />
+                    <div class="card-body">
+                        <div class="subtitle">Reforç educatiu</div>
+                        <h3>Reforç escolar</h3>
+                        <p>Primària i ESO. Tècniques d'estudi, lectoescriptura, comprensió lectora, preparació d'exàmens i totes les assignatures amb professors especialitzats.</p>
+                        <a href="#contacte" class="btn-secondary">Més informació</a>
+                    </div>
+                </div>
+                <!-- Proves d'accés (destacat) -->
+                <div class="curso-card fade-up" style="border: 2px solid var(--accent);">
+                    <img class="card-image" src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&h=400&fit=crop&crop=center" alt="Proves d'accés a cicles i universitat" />
+                    <div class="card-body">
+                        <div class="subtitle" style="color: var(--accent);">⭐ Preparació oficial</div>
+                        <h3>Proves d'accés</h3>
+                        <p><strong>Grau superior · Grau mitjà · Universitat</strong> (majors de 25 i 45 anys) i obtenció del graduat escolar. Acompanyament personalitzat i materials actualitzats.</p>
+                        <a href="#contacte" class="btn-secondary">Més informació</a>
+                    </div>
+                </div>
+                <!-- Més cursos -->
+                <div class="curso-card fade-up">
+                    <img class="card-image" src="https://images.unsplash.com/photo-1523050854058-8df90110c7f1?w=600&h=400&fit=crop&crop=center" alt="Més cursos i formació" />
+                    <div class="card-body">
+                        <div class="subtitle">Formació contínua</div>
+                        <h3>Més cursos</h3>
+                        <p>Consultar disponibilitat de cursos específics. Ens adaptem a les necessitats de cada alumne amb flexibilitat horària i material de suport.</p>
+                        <a href="#contacte" class="btn-secondary">Més informació</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PER QUÈ NOSALTRES ===== -->
+    <section id="perque">
+        <div class="container">
+            <div class="section-title fade-up">
+                <span class="section-tag" style="background:rgba(255,255,255,0.12); color:white;">Ventatges</span>
+                <h2>Per què triar-nos?</h2>
+                <p>Claus que fan la diferència</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-item fade-up">
+                    <div class="icon-wrapper"><i class="fas fa-user-check"></i></div>
+                    <h4>Personalització</h4>
+                    <p>Informes i seguiments periòdics per analitzar el rendiment de l'alumne.</p>
+                </div>
+                <div class="benefit-item fade-up">
+                    <div class="icon-wrapper"><i class="fas fa-comments"></i></div>
+                    <h4>Comunicació</h4>
+                    <p>Informem a les famílies del treball realitzat i suggeriments per millorar.</p>
+                </div>
+                <div class="benefit-item fade-up">
+                    <div class="icon-wrapper"><i class="fas fa-users"></i></div>
+                    <h4>Grups reduïts</h4>
+                    <p>Màxim 5 alumnes per professor per a una atenció excel·lent.</p>
+                </div>
+                <div class="benefit-item fade-up">
+                    <div class="icon-wrapper"><i class="fas fa-universal-access"></i></div>
+                    <h4>Diversitat</h4>
+                    <p>Ens adaptem a dificultats (TDAH, dislèxia...) amb material de suport.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GALERIA - CARRUSEL INFINIT ===== -->
+    <section id="galeria">
+        <div class="container">
+            <div class="section-title fade-up">
+                <span class="section-tag">Imatges</span>
+                <h2>Galeria</h2>
+                <p>L'essència del nostre centre en imatges</p>
+            </div>
+            <div class="carousel-wrapper">
+                <div class="carousel-track" id="carouselTrack">
+                    <!-- Imatges reals d'educació de Unsplash -->
+                    <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=400&h=300&fit=crop&crop=center" alt="Aula amb estudiants" />
+                    <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=400&h=300&fit=crop&crop=center" alt="Professora amb alumnes" />
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&h=300&fit=crop&crop=center" alt="Estudiant llegint" />
+                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&h=300&fit=crop&crop=center" alt="Estudiant escrivint" />
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c7f1?w=400&h=300&fit=crop&crop=center" alt="Estudiants a la biblioteca" />
+                    <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&h=300&fit=crop&crop=center" alt="Estudiant concentrat" />
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=400&h=300&fit=crop&crop=center" alt="Aula moderna" />
+                    <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=400&h=300&fit=crop&crop=center" alt="Professora ajudant" />
+                    <!-- Duplicat per a l'efecte infinit -->
+                    <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=400&h=300&fit=crop&crop=center" alt="Aula amb estudiants" />
+                    <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=400&h=300&fit=crop&crop=center" alt="Professora amb alumnes" />
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&h=300&fit=crop&crop=center" alt="Estudiant llegint" />
+                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&h=300&fit=crop&crop=center" alt="Estudiant escrivint" />
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c7f1?w=400&h=300&fit=crop&crop=center" alt="Estudiants a la biblioteca" />
+                    <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&h=300&fit=crop&crop=center" alt="Estudiant concentrat" />
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=400&h=300&fit=crop&crop=center" alt="Aula moderna" />
+                    <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=400&h=300&fit=crop&crop=center" alt="Professora ajudant" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== OPINIONS ===== -->
+    <section id="opinions">
+        <div class="container">
+            <div class="section-title fade-up">
+                <span class="section-tag">Testimonis</span>
+                <h2>Opinions</h2>
+                <p>El que diuen les famílies i els alumnes</p>
+            </div>
+            <div class="opinions-grid">
+                <div class="opinion-card fade-up">
+                    <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
+                    <p>"Gràcies a l'equip de Grata, el meu fill ha millorat les notes i la seva actitud cap a l'estudi. Un centre excepcional."</p>
+                    <div class="autor">– Família de Martí, 2n ESO</div>
+                </div>
+                <div class="opinion-card fade-up">
+                    <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
+                    <p>"Vaig preparar la prova d'accés a CFGS amb ells i ho vaig aconseguir! La dedicació i el suport van ser increïbles."</p>
+                    <div class="autor">– Laura, 24 anys</div>
+                </div>
+                <div class="opinion-card fade-up">
+                    <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
+                    <p>"Atenció personalitzada, professors molt competents i un ambient que convida a aprendre. Totalment recomanables."</p>
+                    <div class="autor">– Jordi, pare de l'Emma</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACTE ===== -->
+    <section id="contacte">
+        <div class="container">
+            <div class="section-title fade-up">
+                <span class="section-tag">Contacte</span>
+                <h2>Posa't en contacte</h2>
+                <p>Estem aquí per ajudar-te. Consulta'ns sense compromís.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info fade-up">
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <a href="tel:+34673157246">673.157.246</a>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:estudisgrata@gmail.com">estudisgrata@gmail.com</a>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-pin"></i>
+                        <span>Carrer Marquesos de Barberà, 98, Barberà del Vallès (08210)</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Dilluns a Divendres: 16:00 – 20:30h (consultar horaris)</span>
+                    </div>
+                    <div style="margin-top:8px;">
+                        <a href="https://wa.me/34673157246?text=Hola%2C%20vull%20m%C3%A9s%20informaci%C3%B3" class="btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Escriu-nos per WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <form class="contact-form fade-up" id="contactForm">
+                    <input type="text" placeholder="Nom *" required />
+                    <input type="email" placeholder="Email *" required />
+                    <input type="tel" placeholder="Telèfon" />
+                    <input type="text" placeholder="Assumpte" />
+                    <textarea placeholder="Missatge *" required></textarea>
+                    <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Enviar</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MAPA ===== -->
+    <div class="map-container">
+        <div class="container">
+            <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2984.327908918022!2d2.120503315456476!3d41.53067347925272!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12a495a7d3a9b9f1%3A0x5f8b9b9b9b9b9b9b!2sCarrer%20Marquesos%20de%20Barber%C3%A0%2C%2098%2C%2008210%20Barber%C3%A0%20del%20Vall%C3%A8s%2C%20Barcelona!5e0!3m2!1sca!2ses!4v1645200000000!5m2!1sca!2ses"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+    </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo">
+                    <img src="IMG/logo.png" alt="Centre d'Estudis Grata" />
+                </div>
+                <p>Centre d'Estudis Grata · Reforç escolar i preparació de proves d'accés a Barberà del Vallès.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Enllaços</h4>
+                <a href="#inici">Inici</a>
+                <a href="#nosaltres">Nosaltres</a>
+                <a href="#cursos">Què fem?</a>
+                <a href="#contacte">Contacte</a>
+            </div>
+            <div class="footer-links">
+                <h4>Serveis</h4>
+                <a href="#cursos">Reforç escolar</a>
+                <a href="#cursos">Proves d'accés</a>
+                <a href="#cursos">Més cursos</a>
+            </div>
+            <div class="footer-links">
+                <h4>Contacte</h4>
+                <a href="tel:+34673157246">673.157.246</a>
+                <a href="mailto:estudisgrata@gmail.com">estudisgrata@gmail.com</a>
+                <a href="https://wa.me/34673157246" target="_blank">WhatsApp</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Centre d'Estudis Grata · Tots els drets reservats</span>
+            <div>
+                <a href="#">Avís legal</a>
+                <a href="#">Política de privacitat</a>
+                <a href="#">Política de cookies</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ===== WHATSAPP FLOTANT ===== -->
+<a href="https://wa.me/34673157246?text=Hola%2C%20vull%20m%C3%A9s%20informaci%C3%B3%20sobre%20els%20cursos" class="whatsapp-float" aria-label="Contacta per WhatsApp" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+    // Menu hamburguesa
+    document.getElementById('menuToggle').addEventListener('click', function() {
+        document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // Tancar menú en fer clic a un enllaç
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            document.getElementById('navLinks').classList.remove('open');
+            // Actualitzar active
+            document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // Animacions scroll (Fade Up)
+    const fadeElements = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    fadeElements.forEach(el => observer.observe(el));
+
+    // Formulari
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Gràcies! Ens posarem en contacte amb tu ben aviat.');
+        this.reset();
+    });
+
+    // Marcar enllaç actiu segons scroll
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 120;
+            if (window.scrollY >= sectionTop) {
+                current = section.getAttribute('id');
+            }
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+    });
+</script>
+</body>
+</html>
